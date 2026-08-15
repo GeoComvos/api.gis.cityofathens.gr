@@ -22,7 +22,7 @@ services:
     restart: unless-stopped
 
   master:
-    image: docker.osgeo.org/geoserver:2.27.3
+    image: docker.osgeo.org/geoserver:2.27.6
     ports:
       - "8080:8080"
     volumes:
@@ -34,7 +34,7 @@ services:
     restart: no
 
   geoserver:
-    image: docker.osgeo.org/geoserver:2.27.3
+    image: docker.osgeo.org/geoserver:2.27.6
     volumes:
       - ./geoserver_data:/opt/geoserver_data
     environment:
