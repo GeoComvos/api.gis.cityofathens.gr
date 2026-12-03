@@ -2,7 +2,7 @@ services:
   nginx:
     container_name: nginx
     restart: always
-    image: nginx:1.29.3
+    image: nginx:1.31.10
     ports:
       - "80:80"
     volumes:
