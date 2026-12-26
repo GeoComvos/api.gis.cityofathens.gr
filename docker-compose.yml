@@ -41,4 +41,18 @@ services:
       - GEOSERVER_CSRF_WHITELIST=api.gis.cityofathens.gr
     deploy:
       replicas: 1
+    labels:
+      - "autoheal=true"
     restart: unless-stopped
+
+  autoheal:
+    image: willfarrell/autoheal:latest
+    container_name: autoheal
+    restart: always
+    environment:
+      #AUTOHEAL_CONTAINER_LABEL: all
+      AUTOHEAL_CONTAINER_LABEL: autoheal
+      AUTOHEAL_INTERVAL: 120
+      AUTOHEAL_START_PERIOD: 120
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
